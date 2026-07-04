@@ -1,0 +1,225 @@
+/* style.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+body {
+  background: #f4f7fc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+.app {
+  max-width: 1200px;
+  width: 100%;
+  background: white;
+  border-radius: 2rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  padding: 2rem 2rem 2.5rem;
+  transition: 0.2s;
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #0b2b4a;
+  margin-bottom: 0.25rem;
+}
+.subhead {
+  color: #4b6a8b;
+  margin-bottom: 2rem;
+  border-left: 4px solid #3b82f6;
+  padding-left: 1rem;
+  font-weight: 400;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+.card {
+  background: #f9faff;
+  border-radius: 1.5rem;
+  padding: 1.5rem 1.5rem 1.8rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  border: 1px solid #eaedf4;
+}
+.card h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.card h2 small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #5e7a9a;
+  margin-left: auto;
+}
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.flex-row input, .flex-row select {
+  flex: 1 0 120px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #d4deec;
+  border-radius: 60px;
+  background: white;
+  font-size: 0.9rem;
+  outline: none;
+  transition: 0.2s;
+}
+.flex-row input:focus, .flex-row select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+.btn {
+  background: #1e3a5f;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 60px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.15s;
+  white-space: nowrap;
+}
+.btn:hover { background: #143049; transform: scale(0.97); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid #b4c8e0;
+  color: #1e3a5f;
+}
+.btn-outline:hover { background: #eef3fa; }
+.btn-danger {
+  background: #b91c1c;
+}
+.btn-danger:hover { background: #991b1b; }
+.summary-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.2rem 0 1.5rem;
+  flex-wrap: wrap;
+}
+.stat {
+  background: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 60px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+  border: 1px solid #e2eaf3;
+  flex: 1;
+  min-width: 100px;
+}
+.stat .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b7b9b;
+}
+.stat .value {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: #0b2b4a;
+}
+.stat .value.income { color: #0f7b3a; }
+.stat .value.expense { color: #b22234; }
+.stat .value.balance { color: #1e3a5f; }
+.transaction-list {
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 1rem 0 0.8rem;
+  border-radius: 1rem;
+  background: white;
+  padding: 0.2rem 0;
+}
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #edf2f9;
+  font-size: 0.95rem;
+}
+.transaction-item:last-child { border-bottom: none; }
+.tx-category {
+  background: #e4ecf7;
+  padding: 0.2rem 0.8rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #1e3a5f;
+}
+.tx-amount {
+  font-weight: 500;
+}
+.tx-amount.income { color: #0f7b3a; }
+.tx-amount.expense { color: #b22234; }
+.tx-delete {
+  background: none;
+  border: none;
+  color: #a0b8d0;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 0.2rem;
+}
+.tx-delete:hover { color: #b22234; }
+.budget-alert {
+  background: #fef2e6;
+  border-left: 4px solid #e67e22;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  margin: 0.8rem 0 1rem;
+  font-size: 0.9rem;
+  color: #7a4a1a;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.budget-alert.hidden { display: none; }
+.chart-container {
+  position: relative;
+  height: 200px;
+  margin: 1rem 0 1.2rem;
+}
+.limit-set {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.limit-set input {
+  flex: 2;
+  min-width: 100px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #d4deec;
+  border-radius: 60px;
+}
+.footer-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2eaf3;
+}
+.inline-flex { display: flex; align-items: center; gap: 0.5rem; }

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Tracker · Income & Expenses</title>
+  <!-- Chart.js CDN for charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <div>
+      <h1>📊 Budget Tracker</h1>
+      <div class="subhead">Income & expenses · category labels · monthly summary</div>
+    </div>
+    <button class="btn btn-outline" id="resetDemoBtn" style="background:white;">↻ Reset demo</button>
+  </header>
+
+  <!-- Alert banner -->
+  <div id="alertBanner" class="budget-alert hidden">
+    <span>⚠️</span> <span id="alertMessage">Budget limit exceeded!</span>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT COLUMN: transactions + summary -->
+    <div>
+      <div class="card">
+        <h2>📝 Add transaction</h2>
+        <div class="flex-row">
+          <input type="text" id="descInput" placeholder="Description" value="Coffee">
+          <input type="number" id="amountInput" placeholder="Amount" value="4.50" step="0.01">
+          <select id="categorySelect">
+            <option value="Food">🍔 Food</option>
+            <option value="Transport">🚗 Transport</option>
+            <option value="Shopping">🛍️ Shopping</option>
+            <option value="Bills">💡 Bills</option>
+            <option value="Entertainment">🎬 Entertainment</option>
+            <option value="Health">💊 Health</option>
+            <option value="Other">📦 Other</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <button class="btn" id="addIncomeBtn">➕ Add Income</button>
+          <button class="btn" style="background:#b22234;" id="addExpenseBtn">➖ Add Expense</button>
+        </div>
+
+        <!-- Monthly summary stats -->
+        <div class="summary-box">
+          <div class="stat"><span class="label">Income</span><div class="value income" id="totalIncome">$0</div></div>
+          <div class="stat"><span class="label">Expenses</span><div class="value expense" id="totalExpense">$0</div></div>
+          <div class="stat"><span class="label">Balance</span><div class="value balance" id="balance">$0</div></div>
+        </div>
+
+        <!-- Budget limit -->
+        <div class="limit-set">
+          <span style="font-weight:500; color:#1e3a5f;">💰 Monthly budget limit</span>
+          <input type="number" id="budgetLimitInput" placeholder="e.g. 500" value="200" step="1" min="0">
+          <button class="btn btn-outline" id="setBudgetBtn">Set limit</button>
+        </div>
+
+        <div style="margin-top: 1.2rem;">
+          <h2 style="font-size:1.1rem; margin-bottom:0.5rem;">📋 Recent transactions</h2>
+          <div id="transactionList" class="transaction-list">
+            <!-- dynamic list -->
+          </div>
+        </div>
+        <div class="footer-actions">
+          <button class="btn btn-outline" id="clearAllBtn" style="color:#b91c1c;">🗑️ Clear all</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: chart & category breakdown -->
+    <div>
+      <div class="card">
+        <h2>📈 Monthly spending <small>by category</small></h2>
+        <div class="chart-container">
+          <canvas id="spendingChart"></canvas>
+        </div>
+        <div style="margin-top: 0.5rem; font-size:0.9rem; color:#2c4b6e;" id="chartLegend">No expenses this month</div>
+
+        <div style="margin-top: 1.5rem;">
+          <h2 style="font-size:1.1rem;">🏷️ Category breakdown</h2>
+          <div id="categoryBreakdown" style="display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.5rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Link to external JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
